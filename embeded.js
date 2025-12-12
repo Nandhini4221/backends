@@ -1,7 +1,7 @@
-import express from "express";
-import bodyParser from "body-parser";
-
+let express = require("express");
+let bodyParser = require("body-parser");
 const app = express();
+let port = 3000;
 
 // middleware
 app.use(bodyParser.urlencoded({ extended: true }));
@@ -15,7 +15,6 @@ app.get("/", (req, res) => {
 });
 
 // required for Render
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log("Server running on port", PORT);
+app.listen(port, () => {
+  console.log("Server running on port", port);
 });
